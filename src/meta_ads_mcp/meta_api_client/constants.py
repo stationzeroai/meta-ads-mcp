@@ -1,4 +1,4 @@
-FB_API_VERSION = "v22.0"
+FB_API_VERSION = "v24.0"
 FB_GRAPH_URL = f"https://graph.facebook.com/{FB_API_VERSION}"
 DEFAULT_AD_ACCOUNT_FIELDS = [
     "name",

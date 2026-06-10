@@ -26,7 +26,7 @@ def _prepare_params(base_params: Dict[str, Any], **kwargs) -> Dict[str, Any]:
                  params[key] = ','.join(value)
             elif key == 'breakdowns' and isinstance(value, list):
                  params[key] = ','.join(value)
-            elif key == 'campaign_budget_optimization' and isinstance(value, bool):
+            elif key in ['campaign_budget_optimization', 'is_adset_budget_sharing_enabled'] and isinstance(value, bool):
                  params[key] = "true" if value else "false"
             elif key in ['daily_budget', 'lifetime_budget', 'bid_cap', 'spend_cap', 'bid_amount'] and value is not None:
                  params[key] = str(value)
@@ -136,6 +136,7 @@ def register_tools(mcp: FastMCP):
         objective: str = "OUTCOME_SALES",
         status: str = "PAUSED",
         buying_type: Optional[str] = "AUCTION",
+        is_adset_budget_sharing_enabled: bool = False,
     ) -> str:
         """Create a new ABO (Ad Set Budget Optimization) campaign in a Meta Ads account.
 
@@ -152,6 +153,7 @@ def register_tools(mcp: FastMCP):
             status (str): Initial campaign status (default: PAUSED)
             special_ad_categories (List[str]): List of special ad categories if applicable. This is optional.
             buying_type (str): Buying type (e.g., 'AUCTION')
+            is_adset_budget_sharing_enabled (bool): Required by Graph API v24.0+ for campaigns with ad set level budgets. When True, allows up to 20% of an ad set's budget to be shared with other ad sets in the same campaign. Default False (each ad set spends only its own budget).
             ab_test_control_setups (Optional[List[Dict[str, Any]]]): Settings for A/B testing (e.g., [{"name":"Creative A", "ad_format":"SINGLE_IMAGE"}])
 
         Returns:
@@ -184,6 +186,7 @@ def register_tools(mcp: FastMCP):
             base_params,
             special_ad_categories=[],
             buying_type=buying_type,
+            is_adset_budget_sharing_enabled=is_adset_budget_sharing_enabled,
             ab_test_control_setups=[],
         )
 
