@@ -132,7 +132,7 @@ def register_tools(mcp: FastMCP):
         """Retrieves performance insights for a specified Facebook ad account.
 
         Args:
-            act_id (str): The target ad account ID, prefixed with 'act_', e.g., 'act_1234567890'.
+            act_id (str): The target ad account ID, prefixed with 'act_', e.g., 'act_<AD_ACCOUNT_ID>'.
             fields (Optional[List[str]]): Specific metrics and fields to retrieve. Common examples:
                 'account_currency', 'account_id', 'account_name', 'actions', 'action_values', 'clicks', 'conversions',
                 'cpc', 'cpm', 'cpp', 'ctr', 'frequency', 'impressions', 'reach', 'spend', 'purchase_roas'.

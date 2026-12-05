@@ -80,7 +80,7 @@ def register_tools(mcp: FastMCP):
         status changes, updates made to budget, campaign, targeting, audiences and more.
 
         Args:
-            act_id (str): The ID of the ad account, prefixed with 'act_', e.g., 'act_1234567890'.
+            act_id (str): The ID of the ad account, prefixed with 'act_', e.g., 'act_<AD_ACCOUNT_ID>'.
             fields (Optional[List[str]]): A list of specific fields to retrieve. Available fields include:
                 'actor_id', 'actor_name', 'application_id', 'application_name', 'changed_data',
                 'date_time_in_timezone', 'event_time', 'event_type', 'extra_data', 'object_id',

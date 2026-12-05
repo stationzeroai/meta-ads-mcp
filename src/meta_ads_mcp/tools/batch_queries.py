@@ -60,7 +60,7 @@ def register_tools(mcp: FastMCP):
         (whitespace and case insensitive) if exact match fails.
 
         Args:
-            act_id (str): The Meta ad account ID with 'act_' prefix (e.g., 'act_1234567890').
+            act_id (str): The Meta ad account ID with 'act_' prefix (e.g., 'act_<AD_ACCOUNT_ID>').
             campaign_names (List[str]): List of campaign names to fetch. Tries exact match
                 first, then fuzzy match (ignoring whitespace and case). Empty list returns no results.
             metrics (List[str]): List of Meta insights metrics to retrieve. Common options:
@@ -223,7 +223,7 @@ def register_tools(mcp: FastMCP):
         (whitespace and case insensitive) if exact match fails.
 
         Args:
-            act_id (str): The Meta ad account ID with 'act_' prefix (e.g., 'act_1234567890').
+            act_id (str): The Meta ad account ID with 'act_' prefix (e.g., 'act_<AD_ACCOUNT_ID>').
             adset_names (List[str]): List of ad set names to fetch. Tries exact match
                 first, then fuzzy match (ignoring whitespace and case). Empty list returns no results.
             metrics (List[str]): List of Meta insights metrics to retrieve. Common options:
@@ -389,7 +389,7 @@ def register_tools(mcp: FastMCP):
 
         Args:
             act_id (str): The Meta ad account ID with 'act_' prefix.
-                Example format 'act_1234567890'
+                Example format 'act_<AD_ACCOUNT_ID>'
             object_names (List[str]): List of object names to fetch. Tries exact match first,
                 then fuzzy match (ignoring whitespace and case). The function will automatically
                 try each name as a campaign first, then as an ad set if not found. Empty list returns no results.
@@ -433,7 +433,7 @@ def register_tools(mcp: FastMCP):
 
             ```python
             result = fetch_meta_objects_by_name(
-                act_id="act_1234567890",
+                act_id="act_<AD_ACCOUNT_ID>",
                 object_names=["Summer Sale Campaign", "Holiday Ad Set", "Black Friday"],
                 metrics=["impressions", "clicks", "spend"],
                 date_preset="yesterday"
@@ -445,7 +445,7 @@ def register_tools(mcp: FastMCP):
 
             ```python
             result = fetch_meta_objects_by_name(
-                act_id="act_1234567890",
+                act_id="act_<AD_ACCOUNT_ID>",
                 object_names=["Q4 Campaign", "Retargeting Audience"],
                 metrics=["impressions", "spend", "conversions"],
                 time_range={"since": "2023-11-24", "until": "2023-11-27"}
