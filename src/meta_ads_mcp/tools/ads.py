@@ -45,10 +45,10 @@ def register_tools(mcp: FastMCP):
 
         Example:
             >>> ad_json = create_ad_with_catalog_creative(
-            ...     act_id="act_123456789",
+            ...     act_id="act_<AD_ACCOUNT_ID>",
             ...     name="Women 25‑34 • BR • Catalog",
-            ...     adset_id="120225076465790427",
-            ...     creative_id="1693813855352492",
+            ...     adset_id="<AD_SET_ID>",
+            ...     creative_id="<CREATIVE_ID>",
             ... )
             >>> ad_id = json.loads(ad_json)["id"]
 

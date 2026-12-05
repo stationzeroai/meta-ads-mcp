@@ -209,8 +209,8 @@ def register_tools(mcp: FastMCP):
                 "age_max": 45,
                 "genders": [2],                # women only
                 "interests": [
-                    {"id": "6003139266461"},    # Futebol
-                    {"id": "6003133743144"}     # Yoga
+                    {"id": "<FOOTBALL_INTEREST_ID>"},    # Futebol
+                    {"id": "<YOGA_INTEREST_ID>"}     # Yoga
                 ],
                 "targeting_automation": {"advantage_audience": 1}
             }
@@ -252,7 +252,7 @@ def register_tools(mcp: FastMCP):
         ```python
         new_adset = create_adset(
             state=app_state,
-            account_id="act_123",
+            account_id="act_<AD_ACCOUNT_ID>",
             campaign_id="120123456",
             name="Women 25-34 • BR • Futebol",
             daily_budget="5000",
@@ -263,7 +263,7 @@ def register_tools(mcp: FastMCP):
                 "geo_locations": {"countries": ["BR"]},
                 "age_min": 25,
                 "age_max": 34,
-                "interests": [{"id": "6003139266461"}],
+                "interests": [{"id": "<INTEREST_ID>"}],
                 "targeting_automation": {"advantage_audience": 1}
             },
             status="PAUSED"
@@ -402,7 +402,7 @@ def register_tools(mcp: FastMCP):
 
                     {
                       "geo_locations": {"countries": ["BR"]},
-                      "interests": [{"id": "6003139266461"}]  # Futebol
+                      "interests": [{"id": "<FOOTBALL_INTEREST_ID>"}]  # Futebol
                     }
 
                 *Geo region + multiple interests + Advantage Audience*::
@@ -415,8 +415,8 @@ def register_tools(mcp: FastMCP):
                       "age_max": 45,
                       "genders": [1, 2],
                       "interests": [
-                        {"id": "6003139266461"},               # Futebol
-                        {"id": "6003349442628"}                # E-commerce
+                        {"id": "<FOOTBALL_INTEREST_ID>"},               # Futebol
+                        {"id": "<ECOMMERCE_INTEREST_ID>"}                # E-commerce
                       ],
                       "targeting_automation": {"advantage_audience": 1}
                     }
